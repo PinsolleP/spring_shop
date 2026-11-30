@@ -13,4 +13,12 @@ public class Article {
     private String name;
     private String brand;
     private double price;
+
+    public Article() {}
+
+    public Article(String name, String brand, double price){
+        this.name = name;
+        this.brand = brand;
+        this.price = price;
+    }
 }
