@@ -1,25 +1,29 @@
 package com.example.demo.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.io.Serializable;
 
 @Entity
-public class Article {
+public class Article implements Serializable {
+    private static final long serialVersionUID = 1L;
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-
     private String name;
     private String brand;
     private double price;
 
+    @ManyToOne
+    private Category category;
+
+
     public Article() {}
 
-    public Article(String name, String brand, double price){
+    public Article(String name, String brand, double price, Category category){
         this.name = name;
         this.brand = brand;
         this.price = price;
+        this.category = category;
     }
 
     public long getId() {
