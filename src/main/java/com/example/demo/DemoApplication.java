@@ -51,6 +51,12 @@ public class DemoApplication implements CommandLineRunner{
 			for (Article article : articleRepository.searchArticles("sung", 200)){
 				System.out.println(article);
 			}
+
+			articleRepository.findById(1L).ifPresent(System.out::println);
+
+			for (Article article : articleRepository.findAll()){
+				System.out.println(article);
+			}
 		}
 	}
 
