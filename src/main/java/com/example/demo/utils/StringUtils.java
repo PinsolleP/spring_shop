@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.utils;
+package com.example.demo.utils;
 
 /**
  * Class for manipulation of String

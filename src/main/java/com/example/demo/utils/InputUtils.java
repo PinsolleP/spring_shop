@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.utils;
+package com.example.demo.utils;
 
 import java.math.BigDecimal;
 import java.util.Scanner;

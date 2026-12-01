@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.utils;
+package com.example.demo.utils;
 
 
 import fr.fms.spring_proj.exception.EmptyArrayException;
