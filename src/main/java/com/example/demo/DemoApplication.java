@@ -46,15 +46,27 @@ public class DemoApplication implements CommandLineRunner{
 			articleRepository.save(new Article("F2200X", "MSI", 1000, PC));
 
 			afficherListeArticle(articleRepository.findByBrand("Samsung"));
+
 			afficherListeArticle(articleRepository.findByBrandAndPrice("Samsung", 250));
+
 			afficherListeArticle(articleRepository.findByBrandAndPriceGreaterThan("Samsung", 300));
+
 			afficherListeArticle(articleRepository.searchArticles("sung", 200));
+
 			articleRepository.findById(1L).ifPresent(System.out::println);
 			System.out.println();
+
 			afficherListeArticle(articleRepository.findAll());
+
 			afficherListeArticle(articleRepository.findByNameAndBrand("ePad", "Apple"));
+
 			articleRepository.deleteById(1L);
 			afficherListeArticle(articleRepository.findAll());
+
+			articleRepository.findById(2L).ifPresent(article -> {
+				article.setPrice(800);
+				articleRepository.save(article);
+			});
 
 		}
 	}
