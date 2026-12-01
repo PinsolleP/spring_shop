@@ -15,4 +15,5 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     public List<Article> findByBrandAndPriceGreaterThan(String brand, double price);
     @Query("select A from Article A where A.brand like %:brand% and A.price > :price")
     public List<Article> searchArticles(@Param("brand") String brand, @Param("price") double price);
+    public List<Article> findByNameAndBrand(String name, String brand);
 }
