@@ -32,6 +32,15 @@ public class DemoApplication implements CommandLineRunner{
 			for (Article article : articleRepository.findByBrand("Samsung")){
 				System.out.println(article);
 			}
+
+			for (Article article : articleRepository.findByBrandAndPrice("Samsung", 250)){
+				System.out.println(article);
+			}
+
+			for (Article article : articleRepository.findByBrandAndPriceGreaterThan("Samsung", 300)){
+				System.out.println(article);
+			}
+
 		}
 	}
 
