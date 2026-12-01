@@ -8,6 +8,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.List;
+
 @SpringBootApplication
 public class DemoApplication implements CommandLineRunner{
 
@@ -23,6 +25,13 @@ public class DemoApplication implements CommandLineRunner{
 			SpringApplication.run(DemoApplication.class, args);
 		}
 
+		public void afficherListeArticle(List<Article> listArticles) {
+			for (Article article : listArticles){
+				System.out.println(article);
+			}
+			System.out.println();
+		}
+
 		@Override
 		public void run(String... args) {
 			Category smartphone = categoryRepository.save(new Category("Smartphone"));
@@ -36,27 +45,15 @@ public class DemoApplication implements CommandLineRunner{
 			articleRepository.save(new Article("R510", "Asus", 2000, PC));
 			articleRepository.save(new Article("F2200X", "MSI", 1000, PC));
 
-			for (Article article : articleRepository.findByBrand("Samsung")){
-				System.out.println(article);
-			}
-
-			for (Article article : articleRepository.findByBrandAndPrice("Samsung", 250)){
-				System.out.println(article);
-			}
-
-			for (Article article : articleRepository.findByBrandAndPriceGreaterThan("Samsung", 300)){
-				System.out.println(article);
-			}
-
-			for (Article article : articleRepository.searchArticles("sung", 200)){
-				System.out.println(article);
-			}
-
+			afficherListeArticle(articleRepository.findByBrand("Samsung"));
+			afficherListeArticle(articleRepository.findByBrandAndPrice("Samsung", 250));
+			afficherListeArticle(articleRepository.findByBrandAndPriceGreaterThan("Samsung", 300));
+			afficherListeArticle(articleRepository.searchArticles("sung", 200));
 			articleRepository.findById(1L).ifPresent(System.out::println);
+			System.out.println();
+			afficherListeArticle(articleRepository.findAll());
+			afficherListeArticle(articleRepository.findByNameAndBrand("ePad", "Apple"));
 
-			for (Article article : articleRepository.findAll()){
-				System.out.println(article);
-			}
 		}
 	}
 
