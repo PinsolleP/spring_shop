@@ -27,6 +27,11 @@ public class DemoApplication implements CommandLineRunner{
 		public void run(String... args) {
 			categoryRepository.save(new Category("Smartphone"));
 			articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
+			articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000));
+
+			for (Article article : articleRepository.findByBrand("Samsung")){
+				System.out.println(article);
+			}
 		}
 	}
 
