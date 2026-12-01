@@ -53,6 +53,8 @@ public class DemoApplication implements CommandLineRunner{
 			System.out.println();
 			afficherListeArticle(articleRepository.findAll());
 			afficherListeArticle(articleRepository.findByNameAndBrand("ePad", "Apple"));
+			articleRepository.deleteById(1L);
+			afficherListeArticle(articleRepository.findAll());
 
 		}
 	}
