@@ -30,8 +30,18 @@ public class ConsoleMenu {
     }
 
     private void initializeActions() {
-        
+
         actions.add(new Actions(1, "Afficher tous les articles sans pagination", () -> {
+            List<Article> articles = articleRepository.findAll();
+            DisplayTable<Article> table = new DisplayTable<>(articles);
+            try {
+                table.displayAllTable();
+            }catch (EmptyArrayException e){
+                System.out.println("Aucun article à afficher.");
+            }
+        }));
+
+        actions.add(new Actions(2, "Afficher tous les articles avec pagination", () -> {
             List<Article> articles = articleRepository.findAll();
             DisplayTable<Article> table = new DisplayTable<>(articles);
             try {
