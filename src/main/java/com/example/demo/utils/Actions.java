@@ -18,7 +18,7 @@ public class Actions {
      * Key to press to activate the action
      */
     @Getter
-    private final char key;
+    private final int key;
 
     /**
      * Constructor
@@ -27,7 +27,7 @@ public class Actions {
      * @param val
      * @param action
      */
-    public Actions(char key, String val, Runnable action) {
+    public Actions(int key, String val, Runnable action) {
         this.key = key;
         this.val = val;
         this.action = action;
