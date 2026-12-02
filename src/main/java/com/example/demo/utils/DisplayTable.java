@@ -182,6 +182,60 @@ public class DisplayTable<T extends TableRow> {
         System.out.println();
     }
 
+    public void displayAllTable() throws EmptyArrayException{
+
+        if (filteredData.isEmpty()) {
+            throw new EmptyArrayException();
+        }
+
+        String[] columnName = filteredData.get(0).getColumnNames();
+        int[] sizeColumn = new int[columnName.length];
+
+        for (int columnNumber = 0; columnNumber < columnName.length; columnNumber++) {
+            sizeColumn[columnNumber] = columnName[columnNumber].length();
+        }
+
+        for (T currentDatum : filteredData) {
+            for (int columnNumber = 0; columnNumber < columnName.length; columnNumber++) {
+                sizeColumn[columnNumber] = Math.max(
+                        sizeColumn[columnNumber],
+                        currentDatum.getRowData()[columnNumber].length()
+                );
+            }
+        }
+
+        StringBuilder delimiter = new StringBuilder();
+
+        for (int columnIndex = 0; columnIndex < columnName.length; columnIndex++) {
+            delimiter.append("+");
+            delimiter.append(StringUtils.repeat("─", sizeColumn[columnIndex] + 2));
+        }
+        delimiter.append("+");
+
+        System.out.println(delimiter);
+
+        System.out.print("| ");
+        for (int columnIndex = 0; columnIndex < columnName.length; columnIndex++) {
+            System.out.print(StringUtils.padOrTrunc(columnName[columnIndex], sizeColumn[columnIndex]) + " | ");
+        }
+        System.out.println();
+        System.out.println(delimiter);
+
+        for (T line : filteredData) {
+            String[] colRowData = line.getRowData();
+
+            System.out.print("| ");
+
+            for (int columnIndex = 0; columnIndex < colRowData.length; columnIndex++) {
+                System.out.print(
+                        StringUtils.padOrTrunc(colRowData[columnIndex], sizeColumn[columnIndex]) + " | "
+                );
+            }
+            System.out.println();
+        }
+        System.out.println(delimiter);
+    }
+
     /**
      * Display the table and choices
      *
@@ -299,4 +353,6 @@ public class DisplayTable<T extends TableRow> {
         System.out.println("Entrez votre recherche: ");
         filterData(scanner.next());
     }
+
+
 }
