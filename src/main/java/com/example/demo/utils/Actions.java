@@ -18,7 +18,7 @@ public class Actions {
      * Key to press to activate the action
      */
     @Getter
-    private char key;
+    private final char key;
 
     /**
      * Constructor
