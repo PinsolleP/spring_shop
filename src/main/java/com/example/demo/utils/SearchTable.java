@@ -1,7 +1,7 @@
 package com.example.demo.utils;
 
 
-import fr.fms.spring_proj.exception.EmptyArrayException;
+import com.example.demo.exception.EmptyArrayException;
 
 import java.util.HashSet;
 import java.util.List;
