@@ -1,7 +1,6 @@
 package com.example.demo;
 
-import com.example.demo.dao.ArticleRepository;
-import com.example.demo.dao.CategoryRepository;
+import com.example.demo.console.ConsoleMenu;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,17 +18,21 @@ import static com.example.demo.utils.StringUtils.repeat;
 )
 public class ShopApplication implements CommandLineRunner {
 
-    private final ArticleRepository articleRepository;
-    private final CategoryRepository categoryRepository;
+    private final ConsoleMenu consoleMenu;
 
-    public ShopApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
-        this.articleRepository = articleRepository;
-        this.categoryRepository = categoryRepository;
+    public ShopApplication(ConsoleMenu consoleMenu) {
+        this.consoleMenu = consoleMenu;
     }
 
     @Override
     public void run(String... args) {
-
+        consoleMenu.displayMenu();
+        int choice = consoleMenu.getUserChoice();
+        while (choice != 12) {
+            consoleMenu.executeAction(choice);
+            consoleMenu.displayMenu();
+            choice = consoleMenu.getUserChoice();
+        }
     }
 
     public static void main(String[] args) {
