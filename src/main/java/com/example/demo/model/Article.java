@@ -1,11 +1,12 @@
 package com.example.demo.model;
 
+import com.example.demo.utils.TableRow;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
 
 @Entity
-public class Article implements Serializable {
+public class Article implements Serializable, TableRow {
     private static final long serialVersionUID = 1L;
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -61,5 +62,20 @@ public class Article implements Serializable {
                 ", brand='" + brand + '\'' +
                 ", price=" + price +
                 '}';
+    }
+
+    @Override
+    public String[] getColumnNames() {
+        return new String[]{"ID", "Nom", "Marque", "Prix"};
+    }
+
+    @Override
+    public String[] getRowData() {
+        return new String[]{
+                String.valueOf(id),
+                name,
+                brand,
+                String.valueOf(price)
+        };
     }
 }
