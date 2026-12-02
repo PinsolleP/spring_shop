@@ -1,4 +1,4 @@
-package fr.fms.spring_proj.exception;
+package com.example.demo.exception;
 
 /**
  * Exception for an empty array
