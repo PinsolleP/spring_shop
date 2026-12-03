@@ -96,6 +96,21 @@ public class ConsoleMenu {
                 System.out.println(e.getMessage());
             }
         }));
+
+        actions.add(new Actions(11, "Afficher toutes les catégories.", () -> {
+
+            List<Category> categories = categoryRepository.findAll();
+            if (categories.isEmpty()) {
+                System.out.println("Aucune catégorie à afficher.");
+                return;
+            }
+            DisplayTable<Category> table = new DisplayTable<>(categories);
+            try {
+                table.displayAllTable();
+            } catch (EmptyArrayException e) {
+                System.out.println(e.getMessage());
+            }
+        }));
     }
 
     public void displayMenu() {
@@ -105,6 +120,7 @@ public class ConsoleMenu {
         for (Actions action : actions) {
             System.out.println(action);
         }
+        System.out.println("[12] : Quitter l'application");
     }
 
     public int getUserChoice() {
