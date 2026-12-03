@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     public List<Category> findByName(String name);
+
+    boolean existsByName(String newName);
 }
