@@ -66,7 +66,7 @@ public class ConsoleMenu {
         }));
 
         actions.add(new Actions(6, "Modifier un article", () -> {
-
+            updateArticle();
         }));
     }
 
@@ -147,6 +147,17 @@ public class ConsoleMenu {
         }
     }
 
+    private void displayArticle(Article article) {
+
+        DisplayTable<Article> table = new DisplayTable<>(List.of(article));
+
+        try {
+            table.displayAllTable();
+        } catch (EmptyArrayException e) {
+            System.out.println("Aucun article à afficher.");
+        }
+    }
+
     private void deleteArticle() {
 
         System.out.println("Saisir l'identifiant de l'article à supprimer.");
@@ -162,5 +173,66 @@ public class ConsoleMenu {
         }
         articleRepository.deleteById(articleId);
         System.out.println("Article supprimé avec succès !");
+    }
+
+    private void updateArticle() {
+
+        System.out.println("Saisir l'identifiant de l'article à modifier.");
+
+        Long articleId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+
+        Article article = articleRepository.findById(articleId).orElse(null);
+
+        if (article == null){
+            System.out.println("Article introuvable.");
+            return;
+        }
+
+        displayArticle(article);
+
+        // Display available categories
+        List<Category> categories = categoryRepository.findAll();
+        if (categories.isEmpty()) {
+            System.out.println("Aucune catégorie disponible.");
+            return;
+        }
+        DisplayTable<Category> table = new DisplayTable<>(categories);
+        try {
+            table.displayAllTable();
+        } catch (EmptyArrayException e) {
+            System.out.println("Aucune catégorie à afficher.");
+            return;
+        }
+
+        // Select a new category
+        System.out.println("Saisir l'identifiant de la catégorie à modifier.");
+        Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+        Category category = categoryRepository.findById(categoryId)
+                .orElse(null);
+
+        if (category == null) {
+            System.out.println("Catégorie introuvable.");
+            return;
+        }
+
+        // Update article information
+        System.out.println("Saisir le nouveau nom.");
+        String newName = scanner.nextLine();
+        article.setName(newName);
+
+        System.out.println("Saisir la nouvelle marque.");
+        String newBrand = scanner.nextLine();
+        article.setBrand(newBrand);
+
+        System.out.println("Saisir le nouveau prix.");
+        double newPrice = scanner.nextDouble();
+        scanner.nextLine();
+        article.setPrice(newPrice);
+
+        article.setCategory(category);
+        articleRepository.save(article);
+        System.out.println("Article modifié avec succès !");
     }
 }
