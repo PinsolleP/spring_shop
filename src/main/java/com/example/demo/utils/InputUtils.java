@@ -98,4 +98,37 @@ public class InputUtils {
         }
         return res;
     }
+
+    /**
+     * Read a long between min and max
+     *
+     * @param scanner
+     * @param min
+     * @param max
+     * @return
+     */
+    public static Long readLong(Scanner scanner, long min, long max) {
+        Long number = null;
+        boolean isInputValid = false;
+
+        do {
+            String numberString = scanner.next();
+
+            try {
+                number = Long.parseLong(numberString.trim());
+
+                if (number >= min && number <= max) {
+                    isInputValid = true;
+                } else {
+                    System.out.println("Veuillez saisir un nombre entre " + min + " et " + max);
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Ce n'est pas un nombre valide !");
+            }
+
+        } while (!isInputValid);
+
+        return number;
+    }
 }
