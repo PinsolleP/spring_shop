@@ -56,6 +56,18 @@ public class ConsoleMenu {
         actions.add(new Actions(3, "Ajouter un article", () -> {
             addArticle();
         }));
+
+        actions.add(new Actions(4, "Afficher un article", () -> {
+            displayArticle();
+        }));
+
+        actions.add(new Actions(5, "Supprimer un article", () -> {
+            deleteArticle();
+        }));
+
+        actions.add(new Actions(6, "Modifier un article", () -> {
+
+        }));
     }
 
     public void displayMenu() {
@@ -110,5 +122,45 @@ public class ConsoleMenu {
         scanner.nextLine();
         articleRepository.save(new Article(name, brand, price, category));
         System.out.println("Article ajouté avec succès !");
+    }
+
+    private void displayArticle() {
+
+        System.out.println("Saisir l'identifiant de l'article.");
+
+        Long articleId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+
+        Article article = articleRepository.findById(articleId).orElse(null);
+
+        if (article == null){
+            System.out.println("Article introuvable.");
+            return;
+        }
+
+        DisplayTable<Article> table = new DisplayTable<>(List.of(article));
+
+        try{
+            table.displayAllTable();
+        }catch (EmptyArrayException e) {
+            System.out.println("Aucun article à afficher.");
+        }
+    }
+
+    private void deleteArticle() {
+
+        System.out.println("Saisir l'identifiant de l'article à supprimer.");
+
+        Long articleId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+
+        Article article = articleRepository.findById(articleId).orElse(null);
+
+        if (article == null){
+            System.out.println("Article introuvable.");
+            return;
+        }
+        articleRepository.deleteById(articleId);
+        System.out.println("Article supprimé avec succès !");
     }
 }
