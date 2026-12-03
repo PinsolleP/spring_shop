@@ -33,6 +33,7 @@ public class ShopApplication implements CommandLineRunner {
             consoleMenu.displayMenu();
             choice = consoleMenu.getUserChoice();
         }
+        System.out.println("Au revoir !");
     }
 
     public static void main(String[] args) {
