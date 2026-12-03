@@ -88,6 +88,14 @@ public class ConsoleMenu {
                 System.out.println(e.getMessage());
             }
         }));
+
+        actions.add(new Actions(10, "Modifier une catégorie", () -> {
+            try {
+                updateCategory();
+            } catch (EmptyArrayException e) {
+                System.out.println(e.getMessage());
+            }
+        }));
     }
 
     public void displayMenu() {
@@ -323,6 +331,49 @@ public class ConsoleMenu {
         }
         categoryRepository.delete(category);
         System.out.println("Catégorie supprimée avec succès !");
+    }
+
+    private void updateCategory() throws EmptyArrayException {
+
+        List<Category> categories = categoryRepository.findAll();
+        if (categories.isEmpty()) {
+            System.out.println("Aucune catégorie disponible.");
+            return;
+        }
+        DisplayTable<Category> table = new DisplayTable<>(categories);
+        table.displayAllTable();
+
+
+        System.out.println("Saisir l'identifiant de la catégorie à modifier.");
+
+        Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+
+        Category categorie = categoryRepository.findById(categoryId).orElse(null);
+
+        if (categorie == null){
+            System.out.println("Catégorie introuvable.");
+            return;
+        }
+
+        // Update category information
+        System.out.println("Saisir le nouveau nom.");
+        String newName = scanner.nextLine().trim();
+
+        if (newName.isBlank()) {
+            System.out.println("Le nom de la catégorie ne peut pas être vide !");
+            return;
+        }
+        if (categoryRepository.existsByName(newName)
+                && !categorie.getName().equalsIgnoreCase(newName)) {
+            System.out.println("Cette catégorie existe déjà !");
+            return;
+        }
+
+        categorie.setName(newName);
+        categoryRepository.save(categorie);
+
+        System.out.println("Catégorie modifiée avec succès !");
     }
 
 }
