@@ -68,6 +68,18 @@ public class ConsoleMenu {
         actions.add(new Actions(6, "Modifier un article", () -> {
             updateArticle();
         }));
+
+        actions.add(new Actions(7, "Ajouter une catégorie", () -> {
+            addCategory();
+        }));
+
+        actions.add(new Actions(8, "Afficher une catégorie", () -> {
+            try {
+                displayCategory();
+            } catch (EmptyArrayException e) {
+                System.out.println(e.getMessage());
+            }
+        }));
     }
 
     public void displayMenu() {
@@ -82,6 +94,7 @@ public class ConsoleMenu {
     public int getUserChoice() {
         System.out.println("Veuillez saisir votre choix : ");
         int choice = readInteger(scanner, 1, 12);
+        scanner.nextLine();
         return choice;
     }
 
@@ -234,5 +247,44 @@ public class ConsoleMenu {
         article.setCategory(category);
         articleRepository.save(article);
         System.out.println("Article modifié avec succès !");
+    }
+
+    private void addCategory() {
+
+        List<Category> categories = categoryRepository.findAll();
+
+        System.out.println("Saisir le nom de la nouvelle catégorie.");
+        String newCategory = scanner.nextLine().trim();
+
+        boolean exists = false;
+        for (Category category : categories) {
+            if (category.getName().equalsIgnoreCase(newCategory)) {
+                exists = true;
+                break;
+            }
+        }
+        if (exists) {
+            System.out.println("Catégorie déjà existante.");
+        }else{
+            categoryRepository.save(new Category(newCategory));
+            System.out.println("Catégorie ajouté avec succès !");
+        }
+        }
+
+    private void displayCategory() throws EmptyArrayException {
+
+        System.out.println("Saisir l'identifiant de la catégorie.");
+        Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+
+        Category category = categoryRepository.findById(categoryId)
+                .orElse(null);
+
+        if (category == null){
+            System.out.println("Catégorie introuvable");
+        }else {
+            DisplayTable<Category> table = new DisplayTable<>(List.of(category));
+            table.displayAllTable();
+        }
     }
 }
