@@ -3,7 +3,9 @@ package com.example.demo.console;
 import com.example.demo.dao.ArticleRepository;
 import com.example.demo.dao.CategoryRepository;
 import com.example.demo.exception.EmptyArrayException;
+import com.example.demo.model.Category;
 import com.example.demo.utils.Actions;
+import com.example.demo.utils.InputUtils;
 import org.springframework.stereotype.Component;
 import com.example.demo.model.Article;
 
@@ -50,6 +52,10 @@ public class ConsoleMenu {
                 System.out.println("Aucun article à afficher.");
             }
         }));
+
+        actions.add(new Actions(3, "Ajouter un article", () -> {
+            addArticle();
+        }));
     }
 
     public void displayMenu() {
@@ -73,5 +79,36 @@ public class ConsoleMenu {
                 action.callRunnable();
             }
         }
+    }
+
+    private void addArticle() {
+
+        List<Category> categories = categoryRepository.findAll();
+        if (categories.isEmpty()) {
+            System.out.println("Aucune catégorie disponible.");
+            return;
+        }
+        DisplayTable<Category> table = new DisplayTable<>(categories);
+        try {
+            table.displayAllTable();
+        } catch (EmptyArrayException e) {
+            System.out.println("Aucune catégorie à afficher.");
+            return;
+        }
+
+        System.out.println("Saisir l'identifiant de la catégorie.");
+        Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new RuntimeException("Catégorie introuvable."));
+        System.out.println("Saisir le nom de l'objet.");
+        String name = scanner.nextLine();
+        System.out.println("Saisir la marque de l'objet.");
+        String brand = scanner.nextLine();
+        System.out.println("Saisir le prix de l'objet.");
+        double price = scanner.nextDouble();
+        scanner.nextLine();
+        articleRepository.save(new Article(name, brand, price, category));
+        System.out.println("Article ajouté avec succès !");
     }
 }
