@@ -20,6 +20,7 @@ public class Article implements Serializable, TableRow {
 
     public Article() {}
 
+
     public Article(String name, String brand, double price, Category category){
         this.name = name;
         this.brand = brand;
@@ -53,6 +54,10 @@ public class Article implements Serializable, TableRow {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     @Override
