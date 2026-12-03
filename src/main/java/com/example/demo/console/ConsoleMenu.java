@@ -80,6 +80,14 @@ public class ConsoleMenu {
                 System.out.println(e.getMessage());
             }
         }));
+
+        actions.add(new Actions(9, "Supprimer une catégorie", () -> {
+            try {
+                deleteCategory();
+            } catch (EmptyArrayException e) {
+                System.out.println(e.getMessage());
+            }
+        }));
     }
 
     public void displayMenu() {
@@ -287,4 +295,34 @@ public class ConsoleMenu {
             table.displayAllTable();
         }
     }
+
+    private void deleteCategory() throws EmptyArrayException {
+
+        List<Category> categories = categoryRepository.findAll();
+        if (categories.isEmpty()) {
+            System.out.println("Aucune catégorie disponible.");
+            return;
+        }
+        DisplayTable<Category> table = new DisplayTable<>(categories);
+        table.displayAllTable();
+
+        // Select a category to delete
+        System.out.println("Saisir l'identifiant de la catégorie à supprimer.");
+        Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
+        scanner.nextLine();
+        Category category = categoryRepository.findById(categoryId)
+                .orElse(null);
+
+        if (category == null) {
+            System.out.println("Catégorie introuvable.");
+            return;
+        }
+        if (articleRepository.existsByCategory_Id(categoryId)) {
+            System.out.println("Impossible de supprimer cette catégorie : des articles y sont associés !");
+            return;
+        }
+        categoryRepository.delete(category);
+        System.out.println("Catégorie supprimée avec succès !");
+    }
+
 }
