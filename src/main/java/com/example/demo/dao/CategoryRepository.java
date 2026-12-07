@@ -28,4 +28,13 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
      * @return true if a category with this name exists, false otherwise
      */
     boolean existsByName(String newName);
+
+    /**
+     * Checks whether a category with the specified name already exists,
+     * ignoring case differences.
+     *
+     * @param name the category name to check
+     * @return true if a matching category exists, false otherwise
+     */
+    boolean existsByNameIgnoreCase(String name);
 }

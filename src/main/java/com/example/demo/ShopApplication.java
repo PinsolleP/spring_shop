@@ -7,8 +7,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 
-import static com.example.demo.utils.StringUtils.repeat;
-
 @SpringBootApplication
 @ComponentScan(
         excludeFilters = @ComponentScan.Filter(

@@ -6,6 +6,7 @@ import com.example.demo.exception.EmptyArrayException;
 import com.example.demo.model.Category;
 import com.example.demo.utils.Actions;
 import com.example.demo.utils.InputUtils;
+import com.example.demo.utils.TableRow;
 import org.springframework.stereotype.Component;
 import com.example.demo.model.Article;
 
@@ -26,7 +27,7 @@ import java.util.Scanner;
 @Component
 public class ConsoleMenu {
 
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
     private final List<Actions> actions = new ArrayList<>();
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
@@ -52,11 +53,9 @@ public class ConsoleMenu {
     private void initializeActions() {
 
         actions.add(new Actions(1, "Afficher tous les articles sans pagination", () -> {
-            List<Article> articles = articleRepository.findAll();
-            DisplayTable<Article> table = new DisplayTable<>(articles);
             try {
-                table.displayAllTable();
-            }catch (EmptyArrayException e){
+                displayAll(articleRepository.findAll());
+            } catch (EmptyArrayException e) {
                 System.out.println("Aucun article à afficher.");
             }
         }));
@@ -71,62 +70,27 @@ public class ConsoleMenu {
             }
         }));
 
-        actions.add(new Actions(3, "Ajouter un article", () -> {
-            addArticle();
-        }));
+        actions.add(new Actions(3, "Ajouter un article", this::addArticle));
 
-        actions.add(new Actions(4, "Afficher un article", () -> {
-            displayArticle();
-        }));
+        actions.add(new Actions(4, "Afficher un article", this::displayArticle));
 
-        actions.add(new Actions(5, "Supprimer un article", () -> {
-            deleteArticle();
-        }));
+        actions.add(new Actions(5, "Supprimer un article", this::deleteArticle));
 
-        actions.add(new Actions(6, "Modifier un article", () -> {
-            updateArticle();
-        }));
+        actions.add(new Actions(6, "Modifier un article", this::updateArticle));
 
-        actions.add(new Actions(7, "Ajouter une catégorie", () -> {
-            addCategory();
-        }));
+        actions.add(new Actions(7, "Ajouter une catégorie", this::addCategory));
 
-        actions.add(new Actions(8, "Afficher une catégorie", () -> {
+        actions.add(new Actions(8, "Afficher une catégorie", this::displayCategory));
+
+        actions.add(new Actions(9, "Supprimer une catégorie", this::deleteCategory));
+
+        actions.add(new Actions(10, "Modifier une catégorie", this::updateCategory));
+
+        actions.add(new Actions(11, "Afficher toutes les catégories", () -> {
             try {
-                displayCategory();
+                displayAll(categoryRepository.findAll());
             } catch (EmptyArrayException e) {
-                System.out.println(e.getMessage());
-            }
-        }));
-
-        actions.add(new Actions(9, "Supprimer une catégorie", () -> {
-            try {
-                deleteCategory();
-            } catch (EmptyArrayException e) {
-                System.out.println(e.getMessage());
-            }
-        }));
-
-        actions.add(new Actions(10, "Modifier une catégorie", () -> {
-            try {
-                updateCategory();
-            } catch (EmptyArrayException e) {
-                System.out.println(e.getMessage());
-            }
-        }));
-
-        actions.add(new Actions(11, "Afficher toutes les catégories.", () -> {
-
-            List<Category> categories = categoryRepository.findAll();
-            if (categories.isEmpty()) {
                 System.out.println("Aucune catégorie à afficher.");
-                return;
-            }
-            DisplayTable<Category> table = new DisplayTable<>(categories);
-            try {
-                table.displayAllTable();
-            } catch (EmptyArrayException e) {
-                System.out.println(e.getMessage());
             }
         }));
     }
@@ -165,6 +129,7 @@ public class ConsoleMenu {
         for (Actions action : actions) {
             if (action.getKey() == choice) {
                 action.callRunnable();
+                return;
             }
         }
     }
@@ -176,15 +141,8 @@ public class ConsoleMenu {
      * information and saves the new article in the database.
      */
     private void addArticle() {
-
-        List<Category> categories = categoryRepository.findAll();
-        if (categories.isEmpty()) {
-            System.out.println("Aucune catégorie disponible.");
-            return;
-        }
-        DisplayTable<Category> table = new DisplayTable<>(categories);
         try {
-            table.displayAllTable();
+            displayAll(categoryRepository.findAll());
         } catch (EmptyArrayException e) {
             System.out.println("Aucune catégorie à afficher.");
             return;
@@ -193,8 +151,12 @@ public class ConsoleMenu {
         System.out.println("Saisir l'identifiant de la catégorie.");
         Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
         scanner.nextLine();
-        Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new RuntimeException("Catégorie introuvable."));
+        Category category = categoryRepository.findById(categoryId).orElse(null);
+
+        if (category == null) {
+            System.out.println("Catégorie introuvable.");
+            return;
+        }
         System.out.println("Saisir le nom de l'objet.");
         String name = scanner.nextLine();
         System.out.println("Saisir la marque de l'objet.");
@@ -223,13 +185,7 @@ public class ConsoleMenu {
             return;
         }
 
-        DisplayTable<Article> table = new DisplayTable<>(List.of(article));
-
-        try{
-            table.displayAllTable();
-        }catch (EmptyArrayException e) {
-            System.out.println("Aucun article à afficher.");
-        }
+        displayArticle(article);
     }
 
     /**
@@ -238,11 +194,8 @@ public class ConsoleMenu {
      * @param article the article to display
      */
     private void displayArticle(Article article) {
-
-        DisplayTable<Article> table = new DisplayTable<>(List.of(article));
-
         try {
-            table.displayAllTable();
+            displayAll(List.of(article));
         } catch (EmptyArrayException e) {
             System.out.println("Aucun article à afficher.");
         }
@@ -292,14 +245,8 @@ public class ConsoleMenu {
         displayArticle(article);
 
         // Display available categories
-        List<Category> categories = categoryRepository.findAll();
-        if (categories.isEmpty()) {
-            System.out.println("Aucune catégorie disponible.");
-            return;
-        }
-        DisplayTable<Category> table = new DisplayTable<>(categories);
         try {
-            table.displayAllTable();
+            displayAll(categoryRepository.findAll());
         } catch (EmptyArrayException e) {
             System.out.println("Aucune catégorie à afficher.");
             return;
@@ -344,34 +291,31 @@ public class ConsoleMenu {
      */
     private void addCategory() {
 
-        List<Category> categories = categoryRepository.findAll();
-
         System.out.println("Saisir le nom de la nouvelle catégorie.");
         String newCategory = scanner.nextLine().trim();
 
-        boolean exists = false;
-        for (Category category : categories) {
-            if (category.getName().equalsIgnoreCase(newCategory)) {
-                exists = true;
-                break;
-            }
+        if (newCategory.isBlank()) {
+            System.out.println("Le nom de la catégorie ne peut pas être vide.");
+            return;
         }
-        if (exists) {
+
+        if (categoryRepository.existsByNameIgnoreCase(newCategory)) {
             System.out.println("Catégorie déjà existante.");
-        }else{
-            categoryRepository.save(new Category(newCategory));
-            System.out.println("Catégorie ajouté avec succès !");
+            return;
         }
-        }
+
+        categoryRepository.save(new Category(newCategory));
+        System.out.println("Catégorie ajoutée avec succès !");
+    }
 
     /**
      * Displays a category selected by its identifier.
-     *
-     * @throws EmptyArrayException if the category cannot be displayed in the table
+
      */
-    private void displayCategory() throws EmptyArrayException {
+    private void displayCategory(){
 
         System.out.println("Saisir l'identifiant de la catégorie.");
+
         Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
         scanner.nextLine();
 
@@ -380,9 +324,13 @@ public class ConsoleMenu {
 
         if (category == null){
             System.out.println("Catégorie introuvable");
-        }else {
-            DisplayTable<Category> table = new DisplayTable<>(List.of(category));
-            table.displayAllTable();
+            return;
+        }
+
+        try {
+            displayAll(List.of(category));
+        } catch (EmptyArrayException e) {
+            System.out.println("Aucune catégorie à afficher.");
         }
     }
 
@@ -391,23 +339,21 @@ public class ConsoleMenu {
      *
      * Checks whether the category exists and whether any articles
      * are associated with it before deletion.
-     *
-     * @throws EmptyArrayException if the category list cannot be displayed
      */
-    private void deleteCategory() throws EmptyArrayException {
-
-        List<Category> categories = categoryRepository.findAll();
-        if (categories.isEmpty()) {
+    private void deleteCategory(){
+        try {
+            displayAll(categoryRepository.findAll());
+        } catch (EmptyArrayException e) {
             System.out.println("Aucune catégorie disponible.");
             return;
         }
-        DisplayTable<Category> table = new DisplayTable<>(categories);
-        table.displayAllTable();
 
         // Select a category to delete
         System.out.println("Saisir l'identifiant de la catégorie à supprimer.");
+
         Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
         scanner.nextLine();
+
         Category category = categoryRepository.findById(categoryId)
                 .orElse(null);
 
@@ -425,35 +371,30 @@ public class ConsoleMenu {
 
     /**
      * Updates the name of an existing category.
-     *
      * Checks that the new name is not empty and does not already exist.
-     *
-     * @throws EmptyArrayException if the category list cannot be displayed
      */
-    private void updateCategory() throws EmptyArrayException {
+    private void updateCategory(){
 
-        List<Category> categories = categoryRepository.findAll();
-        if (categories.isEmpty()) {
+        try {
+            displayAll(categoryRepository.findAll());
+        } catch (EmptyArrayException e) {
             System.out.println("Aucune catégorie disponible.");
             return;
         }
-        DisplayTable<Category> table = new DisplayTable<>(categories);
-        table.displayAllTable();
-
 
         System.out.println("Saisir l'identifiant de la catégorie à modifier.");
 
         Long categoryId = InputUtils.readLong(scanner, 1, Long.MAX_VALUE);
         scanner.nextLine();
 
-        Category categorie = categoryRepository.findById(categoryId).orElse(null);
+        Category category = categoryRepository.findById(categoryId).orElse(null);
 
-        if (categorie == null){
+        if (category == null) {
             System.out.println("Catégorie introuvable.");
             return;
         }
 
-        // Update category information
+        // Update category name
         System.out.println("Saisir le nouveau nom.");
         String newName = scanner.nextLine().trim();
 
@@ -461,16 +402,31 @@ public class ConsoleMenu {
             System.out.println("Le nom de la catégorie ne peut pas être vide !");
             return;
         }
-        if (categoryRepository.existsByName(newName)
-                && !categorie.getName().equalsIgnoreCase(newName)) {
+
+        if (categoryRepository.existsByNameIgnoreCase(newName)
+                && !category.getName().equalsIgnoreCase(newName)) {
             System.out.println("Cette catégorie existe déjà !");
             return;
         }
 
-        categorie.setName(newName);
-        categoryRepository.save(categorie);
+        category.setName(newName);
+        categoryRepository.save(category);
 
         System.out.println("Catégorie modifiée avec succès !");
+    }
+
+    /**
+     * Displays all items from the provided list in a formatted table.
+     *
+     * @param data the list of items to display
+     * @param <T> the type of objects displayed
+     * @throws EmptyArrayException if the list is empty
+     */
+    private <T extends TableRow> void displayAll(List<T> data)
+            throws EmptyArrayException {
+
+        DisplayTable<T> table = new DisplayTable<>(data);
+        table.displayAllTable();
     }
 
 }
