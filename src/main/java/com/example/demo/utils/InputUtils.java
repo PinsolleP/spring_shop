@@ -4,18 +4,26 @@ import java.math.BigDecimal;
 import java.util.Scanner;
 
 /**
- * Class for verification of User input
+ * Provides utility methods to read and validate user input.
+ *
+ * All methods are static and can be used without creating an instance
+ * of this class.
  */
 public class InputUtils {
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
     private InputUtils() {
         /* This utility class should not be instantiated */
     }
 
     /**
-     * Read a boolean and return it yes or no y/n
+     * Reads a boolean value from the user.
      *
-     * @param scanner
-     * @return
+     * Accepts "yes" or "y" for true and "no" or "n" for false.
+     *
+     * @param scanner the scanner used to read user input
+     * @return true if the user enters yes or y, false if the user enters no or n
      */
     public static boolean readBoolean(Scanner scanner) {
         boolean result = false;
@@ -35,12 +43,12 @@ public class InputUtils {
     }
 
     /**
-     * Read an integer between min and max
+     * Reads an integer within the specified range.
      *
-     * @param scan
-     * @param min
-     * @param max
-     * @return
+     * @param scan the scanner used to read user input
+     * @param min the minimum allowed value
+     * @param max the maximum allowed value
+     * @return the validated integer
      */
     public static Integer readInteger(Scanner scan, int min, int max) {
         Integer number = null;
@@ -61,12 +69,12 @@ public class InputUtils {
     }
 
     /**
-     * Read the input and must match the following regex
+     * Reads a string matching the specified regular expression.
      *
-     * @param scanner
-     * @param regex
-     * @param errorMessage
-     * @return
+     * @param scanner the scanner used to read user input
+     * @param regex the regular expression used for validation
+     * @param errorMessage the message displayed when the input is invalid
+     * @return the validated string
      */
     public static String readMatchingRegex(Scanner scanner, String regex, String errorMessage) {
         boolean isInputValid = false;
@@ -83,10 +91,10 @@ public class InputUtils {
     }
 
     /**
-     * Get a non empty Line of input
+     * Reads a non-empty line of text.
      *
-     * @param scanner
-     * @return
+     * @param scanner the scanner used to read user input
+     * @return the validated non-empty string
      */
     public static String readNonEmptyLine(Scanner scanner) {
         String res = scanner.nextLine(); // empty previous scanner.next that leave a \n
@@ -100,12 +108,12 @@ public class InputUtils {
     }
 
     /**
-     * Read a long between min and max
+     * Reads a long integer within the specified range.
      *
-     * @param scanner
-     * @param min
-     * @param max
-     * @return
+     * @param scanner the scanner used to read user input
+     * @param min the minimum allowed value
+     * @param max the maximum allowed value
+     * @return the validated long integer
      */
     public static Long readLong(Scanner scanner, long min, long max) {
         Long number = null;

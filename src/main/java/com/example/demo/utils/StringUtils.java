@@ -1,19 +1,27 @@
 package com.example.demo.utils;
 
 /**
- * Class for manipulation of String
+ * Provides utility methods for string manipulation.
+ * All methods are static and can be used without creating an instance
+ * of this class.
  */
 public class StringUtils {
+
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private StringUtils() {
+
         /* This utility class should not be instantiated */
     }
 
     /**
-     * Return the string with the len of size
+     * Adjusts the string to the specified length by truncating it
+     * or padding it with spaces.
      *
-     * @param string
-     * @param size
-     * @return
+     * @param string the string to adjust
+     * @param size the required string length
+     * @return the adjusted string with the specified length
      */
     public static String padOrTrunc(String string, int size) {
         if (string.length() > size) {
@@ -28,11 +36,11 @@ public class StringUtils {
     }
 
     /**
-     * Repeat a string x times
+     * Repeats the specified string a given number of times.
      *
-     * @param string
-     * @param number
-     * @return
+     * @param string the string to repeat
+     * @param number the number of repetitions
+     * @return the resulting string containing the repeated value
      */
     public static String repeat(String string, int number) {
         StringBuilder res = new StringBuilder();

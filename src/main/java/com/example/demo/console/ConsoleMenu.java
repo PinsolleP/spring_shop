@@ -17,6 +17,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Manages the application's console menu.
+ *
+ * Handles user interaction, menu navigation and the execution
+ * of actions related to articles and categories.
+ */
 @Component
 public class ConsoleMenu {
 
@@ -25,12 +31,24 @@ public class ConsoleMenu {
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
 
+    /**
+     * Creates the console menu and initializes its available actions.
+     *
+     * @param articleRepository the repository used to manage articles
+     * @param categoryRepository the repository used to manage categories
+     */
     public ConsoleMenu(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
         this.categoryRepository = categoryRepository;
         initializeActions();
     }
 
+    /**
+     * Initializes the list of available actions.
+     *
+     * Each action is associated with a menu option and a task
+     * to execute when selected by the user.
+     */
     private void initializeActions() {
 
         actions.add(new Actions(1, "Afficher tous les articles sans pagination", () -> {
@@ -113,6 +131,9 @@ public class ConsoleMenu {
         }));
     }
 
+    /**
+     * Displays all available menu options.
+     */
     public void displayMenu() {
 
         System.out.println("Bienvenue dans notre application de gestion d'articles !");
@@ -123,6 +144,11 @@ public class ConsoleMenu {
         System.out.println("[12] : Quitter l'application");
     }
 
+    /**
+     * Reads and validates the user's menu selection.
+     *
+     * @return the selected menu option
+     */
     public int getUserChoice() {
         System.out.println("Veuillez saisir votre choix : ");
         int choice = readInteger(scanner, 1, 12);
@@ -130,6 +156,11 @@ public class ConsoleMenu {
         return choice;
     }
 
+    /**
+     * Executes the action corresponding to the selected menu option.
+     *
+     * @param choice the number of the selected menu option
+     */
     public void executeAction(int choice) {
         for (Actions action : actions) {
             if (action.getKey() == choice) {
@@ -138,6 +169,12 @@ public class ConsoleMenu {
         }
     }
 
+    /**
+     * Creates a new article.
+     *
+     * Displays the available categories, asks the user to enter the article's
+     * information and saves the new article in the database.
+     */
     private void addArticle() {
 
         List<Category> categories = categoryRepository.findAll();
@@ -169,6 +206,9 @@ public class ConsoleMenu {
         System.out.println("Article ajouté avec succès !");
     }
 
+    /**
+     * Displays an article selected by its identifier.
+     */
     private void displayArticle() {
 
         System.out.println("Saisir l'identifiant de l'article.");
@@ -192,6 +232,11 @@ public class ConsoleMenu {
         }
     }
 
+    /**
+     * Displays the information of the specified article.
+     *
+     * @param article the article to display
+     */
     private void displayArticle(Article article) {
 
         DisplayTable<Article> table = new DisplayTable<>(List.of(article));
@@ -203,6 +248,11 @@ public class ConsoleMenu {
         }
     }
 
+    /**
+     * Deletes an article selected by its identifier.
+     *
+     * Checks whether the article exists before deleting it from the database.
+     */
     private void deleteArticle() {
 
         System.out.println("Saisir l'identifiant de l'article à supprimer.");
@@ -220,6 +270,11 @@ public class ConsoleMenu {
         System.out.println("Article supprimé avec succès !");
     }
 
+    /**
+     * Updates an existing article.
+     *
+     * Allows the user to modify the article's name, brand, price and category.
+     */
     private void updateArticle() {
 
         System.out.println("Saisir l'identifiant de l'article à modifier.");
@@ -281,6 +336,12 @@ public class ConsoleMenu {
         System.out.println("Article modifié avec succès !");
     }
 
+    /**
+     * Creates a new category.
+     *
+     * Checks whether a category with the same name already exists
+     * before saving the new category in the database.
+     */
     private void addCategory() {
 
         List<Category> categories = categoryRepository.findAll();
@@ -303,6 +364,11 @@ public class ConsoleMenu {
         }
         }
 
+    /**
+     * Displays a category selected by its identifier.
+     *
+     * @throws EmptyArrayException if the category cannot be displayed in the table
+     */
     private void displayCategory() throws EmptyArrayException {
 
         System.out.println("Saisir l'identifiant de la catégorie.");
@@ -320,6 +386,14 @@ public class ConsoleMenu {
         }
     }
 
+    /**
+     * Deletes a category selected by its identifier.
+     *
+     * Checks whether the category exists and whether any articles
+     * are associated with it before deletion.
+     *
+     * @throws EmptyArrayException if the category list cannot be displayed
+     */
     private void deleteCategory() throws EmptyArrayException {
 
         List<Category> categories = categoryRepository.findAll();
@@ -349,6 +423,13 @@ public class ConsoleMenu {
         System.out.println("Catégorie supprimée avec succès !");
     }
 
+    /**
+     * Updates the name of an existing category.
+     *
+     * Checks that the new name is not empty and does not already exist.
+     *
+     * @throws EmptyArrayException if the category list cannot be displayed
+     */
     private void updateCategory() throws EmptyArrayException {
 
         List<Category> categories = categoryRepository.findAll();

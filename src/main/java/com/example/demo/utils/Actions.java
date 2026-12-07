@@ -3,7 +3,9 @@ package com.example.demo.utils;
 import lombok.Getter;
 
 /**
- * Actions for the display table
+ * Represents an action available in the application menu.
+ *
+ * Each action has a key, a description and a task to execute.
  */
 public class Actions {
     /**
@@ -21,11 +23,11 @@ public class Actions {
     private final int key;
 
     /**
-     * Constructor
+     * Creates a new action with the specified key, description and task.
      *
-     * @param key
-     * @param val
-     * @param action
+     * @param key the key used to select the action
+     * @param val the description displayed in the menu
+     * @param action the task executed when the action is selected
      */
     public Actions(int key, String val, Runnable action) {
         this.key = key;
@@ -34,16 +36,16 @@ public class Actions {
     }
 
     /**
-     * Execute the actions
+     * Executes the task associated with this action.
      */
     public void callRunnable() {
         action.run();
     }
 
     /**
-     * Print the action ex: [S]Rechercher
+     * Returns a string representation of the action for menu display.
      *
-     * @return
+     * @return the action's key and description
      */
     @Override
     public String toString() {

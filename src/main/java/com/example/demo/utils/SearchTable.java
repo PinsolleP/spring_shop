@@ -9,15 +9,18 @@ import java.util.Scanner;
 import java.util.Set;
 
 /**
- * Display table but return an id on show
+ * Displays a searchable table and allows the user to select an item by its ID.
+ * Extends DisplayTable to reuse its pagination, filtering and menu features.
  *
- * @param <T>
+ * @param <T> the type of objects displayed in the table
  */
 public class SearchTable<T extends TableRow> extends DisplayTable<T> {
+
     /**
-     * Constructor by array
+     * Creates a searchable table from an array of objects.
+     * Validates that all IDs are unique.
      *
-     * @param data
+     * @param data the array containing the table data
      */
     public SearchTable(T[] data) {
         super(data);
@@ -25,9 +28,10 @@ public class SearchTable<T extends TableRow> extends DisplayTable<T> {
     }
 
     /**
-     * Constructor by list
+     * Creates a searchable table from a list of objects.
+     * Validates that all IDs are unique.
      *
-     * @param data
+     * @param data the list containing the table data
      */
     public SearchTable(List<T> data) {
         super(data);
@@ -36,7 +40,10 @@ public class SearchTable<T extends TableRow> extends DisplayTable<T> {
 
 
     /**
-     * Check if the id column table doesn't have duplicate item
+     * Checks that all items have unique IDs.
+     * The comparison is case-insensitive.
+     *
+     * @throws IllegalArgumentException if duplicate IDs are found
      */
     private void validateUniqueIds() {
         Set<String> checked = new HashSet<>();
@@ -49,21 +56,23 @@ public class SearchTable<T extends TableRow> extends DisplayTable<T> {
     }
 
     /**
-     * Find a key in the data
+     * Checks whether an item with the specified ID exists in the original data.
      *
-     * @param id
-     * @return
+     * @param id the ID to search for
+     * @return true if an item with the specified ID exists, false otherwise
      */
     private boolean containsId(String id) {
         return this.data.stream().anyMatch(maData -> maData.getRowData()[maData.getIdColumnIndex()].equalsIgnoreCase(id));
     }
 
     /**
-     * Show the table and expect a key or null if he cancels
+     * Displays the searchable table and prompts the user to select an item by ID.
+     * Repeats the selection process until a valid ID is entered or the user exits.
      *
-     * @param scanner
-     * @param text
-     * @return
+     * @param scanner the scanner used to read user input
+     * @param text the optional message displayed below the menu
+     * @return the selected item ID, or null if the user chooses to return
+     * @throws EmptyArrayException if the filtered data is empty
      */
     @Override
         public String show(Scanner scanner, String text) throws EmptyArrayException {
